@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Learning Platform</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ===================== -->
+    <!-- 🔹 Header Section -->
+    <!-- ===================== -->
+    <header>
+      <h1>E-Learning Platform</h1>
+      <nav>
+        <button id="loginBtn" onclick="window.location.href='login.html'">
+          Login
+        </button>
+        <button id="signupBtn" onclick="window.location.href='signup.html'">
+          Sign Up
+        </button>
+        <button id="logoutBtn" style="display: none">Logout</button>
+      </nav>
+    </header>
+
+    <!-- ===================== -->
+    <!-- 🔹 Main Content -->
+    <!-- ===================== -->
+    <main>
+      <h2>Available Courses</h2>
+
+      <!-- 🔸 Course List -->
+      <div id="courses">Loading courses...</div>
+
+      <!-- 🔸 Course Details Section (hidden by default) -->
+      <section id="courseDetails" style="display: none; margin-top: 20px">
+        <h2 id="courseTitle"></h2>
+        <p id="courseDescription"></p>
+        <p><strong>Instructor:</strong> <span id="courseInstructor"></span></p>
+        <p><strong>Duration:</strong> <span id="courseDuration"></span></p>
+        <button id="completeBtn">Mark as Complete</button>
+        <button id="backToCourses">Back to Courses</button>
+      </section>
+    </main>
+
+    <!-- ===================== -->
+    <!-- 🔹 Scripts -->
+    <!-- ===================== -->
+    <script src="main.js"></script>
+    <script>
+      // =====================
+      // 🔹 Login/Logout Logic
+      // =====================
+      const logoutBtn = document.getElementById("logoutBtn");
+      const token = localStorage.getItem("access");
+
+      if (token) {
+        // Hide login/signup when user is logged in
+        logoutBtn.style.display = "inline-block";
+        document.getElementById("loginBtn").style.display = "none";
+        document.getElementById("signupBtn").style.display = "none";
+      }
+
+      // Handle logout
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("access");
+        alert("You have been logged out!");
+        window.location.reload();
+      });
+
+      // Load all courses on page load
+      loadCourses();
+    </script>
+  </body>
+</html>

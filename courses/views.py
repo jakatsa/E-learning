@@ -93,3 +93,20 @@ def mark_course_completed(request, course_id):
         return Response({"message": "Course marked as completed!"})
     except Course.DoesNotExist:
         return Response({"error": "Course not found"}, status=404)
+
+
+@api_view(['POST'])
+@permission_classes([permissions.IsAuthenticated])
+def enroll_in_course(request, course_id):
+    try:
+        course = Course.objects.get(id=course_id)
+        enrollment, created = Enrollment.objects.get_or_create(
+            user=request.user,
+            course=course
+        )
+        if created:
+            return Response({"message": "Successfully enrolled in course!"}, status=201)
+        else:
+            return Response({"message": "Already enrolled in this course."}, status=200)
+    except Course.DoesNotExist:
+        return Response({"error": "Course not found"}, status=404)

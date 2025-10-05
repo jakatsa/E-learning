@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Details</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Course Details</h1>
+      <nav>
+        <button id="logoutBtn">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <div id="course">Loading course details...</div>
+      <button id="completeBtn">Mark as Completed</button>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+      // 🔹 Ensure user is logged in
+      const token = localStorage.getItem("access");
+      if (!token) {
+        alert("You must be logged in to view this course.");
+        window.location.href = "login.html";
+      } else {
+        loadCourseDetails(); // only load if logged in
+      }
+
+      // 🔹 Logout functionality
+      const logoutBtn = document.getElementById("logoutBtn");
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("access");
+        alert("You have been logged out!");
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>
